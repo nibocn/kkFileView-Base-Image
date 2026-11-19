@@ -31,14 +31,14 @@ docker run --rm nibo/kkfileview-base:local sh -c \
 
 GitHub Actions 仅在推送 `v*` 标签时触发，构建并发布 `linux/amd64` 与 `linux/arm64/v8` 多架构镜像。
 
-标签必须符合 `vX.Y.Z`，或在其后附加预发布后缀（例如 `v26.04.0-rc.1`）。每个通过校验的版本标签都会发布同名镜像标签：
+Git 标签必须符合 `vX.Y.Z`，或在其后附加预发布后缀（例如 `v0.0.2-rc.1`）。工作流会移除 Git 标签的前导 `v`，每个通过校验的版本标签都会发布对应的镜像标签：
 
 ```bash
-git tag v26.04.0
-git push origin v26.04.0
+git tag v0.0.2
+git push origin v0.0.2
 ```
 
-稳定版 `vX.Y.Z` 在发布其精确版本后，还会将 `nibo/kkfileview-base:latest` 更新到该版本；预发布标签不会更新 `latest`。
+例如 `v0.0.2` 会发布 `nibo/kkfileview-base:0.0.2`；稳定版 `vX.Y.Z` 在发布其精确版本后，还会将 `nibo/kkfileview-base:latest` 更新到该版本。预发布标签不会更新 `latest`。
 
 工作流需要在 GitHub 仓库中配置以下 Secrets：
 
