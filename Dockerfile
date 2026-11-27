@@ -18,6 +18,7 @@ RUN apt-get update \
         fonts-wqy-microhei \
         fonts-wqy-zenhei \
         libreoffice-nogui \
+        libreoffice-uiconfig-writer \
         locales \
         openjdk-21-jre-headless \
         tzdata \
